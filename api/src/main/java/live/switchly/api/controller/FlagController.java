@@ -20,7 +20,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1")
-public class FlagController {
+public class  FlagController {
 
     private final FlagService flagService;
 
@@ -31,7 +31,7 @@ public class FlagController {
     @PostMapping("/projects/{projectId}/flags")
     @ResponseStatus(HttpStatus.CREATED)
     public Flag create(@PathVariable UUID projectId, @Valid @RequestBody CreateFlagRequest request) {
-        return flagService.create(projectId, request.key(), request.name());
+        return flagService.create(projectId, request.key(), request.name(), request.description());
     }
 
     @GetMapping("/projects/{projectId}/flags")
