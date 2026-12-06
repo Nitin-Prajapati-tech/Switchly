@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class FlagService {
@@ -29,7 +30,7 @@ public class FlagService {
         this.flagRepository = flagRepository;
         this.stateRepository = stateRepository;
     }
-
+    @Transactional
     public FlagResponse create(UUID projectId, String key, String name) {
         Project project = projectService.getById(projectId);  // 404 if it doesn't exist
 

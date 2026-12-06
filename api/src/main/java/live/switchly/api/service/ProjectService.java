@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ProjectService {
@@ -28,7 +29,7 @@ public class ProjectService {
         this.projectRepository = projectRepository;
         this.environmentRepository = environmentRepository;
     }
-
+    @Transactional
     public Project create(UUID organizationId, String name) {
         Organization organization = organizationService.getById(organizationId);  // 404 if it doesn't exist
         Project project = projectRepository.save(new Project(UUID.randomUUID(), organization.getId(), name));
