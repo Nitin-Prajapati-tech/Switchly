@@ -22,7 +22,7 @@ public class OrganizationService {
         return organizationRepository.save(organization);
     }
 
-    public Organization getById(UUID id) {
+    public Organization findById(UUID id) {
         return organizationRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Organization " + id + " not found"));
     }
